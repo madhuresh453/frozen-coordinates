@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { Archive, ArrowRight, Check, Clipboard, Copy, Menu, Mountain, RotateCcw, ShieldCheck, X } from "lucide-react";
 import { generateFlagHash } from "@/lib/hash";
 import { validateFlag } from "@/lib/validation";
@@ -14,6 +14,20 @@ const chapters = [
   ["06", "THE RECONSTRUCTION", "A modern researcher began comparing the surviving records, discovering that fragments once thought unrelated belonged to one story."],
   ["07", "THE PRESERVED TRUTH", "When landscapes disappear, information can remain. This archive now preserves each recovered identity as a permanent cryptographic record."],
 ];
+
+function handleTilt(event: ReactPointerEvent<HTMLElement>) {
+  if (event.pointerType === "touch") return;
+  const bounds = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+  const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+  event.currentTarget.style.setProperty("--tilt-x", `${y * -7}deg`);
+  event.currentTarget.style.setProperty("--tilt-y", `${x * 9}deg`);
+}
+
+function resetTilt(event: ReactPointerEvent<HTMLElement>) {
+  event.currentTarget.style.setProperty("--tilt-x", "0deg");
+  event.currentTarget.style.setProperty("--tilt-y", "0deg");
+}
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -104,6 +118,27 @@ export default function Home() {
       <header className="hero" id="home">
         <div className="snow" aria-hidden="true">{Array.from({ length: 18 }).map((_, i) => <i key={i} />)}</div>
         <div className="hero-fog" aria-hidden="true" />
+        <div
+          className="hero-scene depth-tilt"
+          onPointerMove={handleTilt}
+          onPointerLeave={resetTilt}
+          aria-hidden="true"
+        >
+          <div className="scene-grid" />
+          <div className="scene-ridge scene-ridge-back" />
+          <div className="scene-ridge scene-ridge-mid" />
+          <div className="scene-ridge scene-ridge-front" />
+          <svg className="scene-contours" viewBox="0 0 640 520" fill="none">
+            <path d="M56 346c61-42 105-42 151-7 54 41 96 24 141-21 45-46 95-42 137-3 42 39 85 43 118 18" />
+            <path d="M80 373c59-35 94-35 137-4 55 39 103 29 154-20 41-40 81-39 121-4 44 38 78 39 107 21" />
+            <path d="M117 404c44-25 73-25 111 2 50 35 108 33 162-19 35-33 67-35 103-8 39 29 68 33 95 19" />
+            <path d="M213 277c39-18 70-12 104 15 31 25 62 25 91-1 27-25 51-26 79-7" />
+            <path d="M272 228c28-12 49-6 69 11 22 18 42 18 61 2" />
+          </svg>
+          <div className="scene-marker"><span /></div>
+          <div className="scene-readout"><small>FIELD SCAN / 07</small><strong>34°18&apos; N</strong><span>SONAMARG SECTOR</span></div>
+          <div className="scene-caption">ELEVATION <b>2,730 M</b></div>
+        </div>
         <div className="hero-content">
           <p className="eyebrow">IIT JAMMU × UNI6CTF // CLASSIFIED EXPEDITION ARCHIVE</p>
           <h1>THE FROZEN<br />COORDINATES</h1>
@@ -130,7 +165,7 @@ export default function Home() {
         <div className="chapter-list">
           {chapters.map(([number, title, text], index) => (
             <article className={`chapter ${index % 2 ? "reverse" : ""}`} data-reveal key={number}>
-              <div className={`chapter-image chapter-${index + 1}`}>
+              <div className={`chapter-image chapter-${index + 1} depth-tilt`} onPointerMove={handleTilt} onPointerLeave={resetTilt}>
                 <div className="map-overlay" />
                 <span>ARCHIVE PLATE · {number}</span>
               </div>
@@ -203,7 +238,7 @@ export default function Home() {
             ["02", "TRANSFORM", "The SHA-256 algorithm generates a 256-bit digest represented by 64 hexadecimal characters.", "transform"],
             ["03", "PRESERVE", "The transformed flag is displayed in the UNI6CTF format and can be copied for the challenge workflow.", "archive"],
           ].map(([number, title, text, icon]) => (
-            <article className="card" data-reveal key={number}>
+            <article className="card depth-tilt" data-reveal key={number} onPointerMove={handleTilt} onPointerLeave={resetTilt}>
               <div className="card-icon">{icon === "document" ? <Archive /> : icon === "transform" ? <ShieldCheck /> : <Clipboard />}</div>
               <span>CARD {number}</span><h3>{title}</h3><p>{text}</p>
             </article>
