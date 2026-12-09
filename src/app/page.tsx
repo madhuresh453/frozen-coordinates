@@ -226,7 +226,7 @@ export default function Home() {
       <footer>
         <div className="footer-brand"><span className="brand-mark"><Mountain size={24} /></span><div><strong>UNI6CTF</strong><p>THE FROZEN COORDINATES</p></div></div>
         <p className="footer-tagline">“A forgotten expedition. A preserved truth.”</p>
-        <div className="footer-links"><a href="#">UNI6CTF Website</a><a href="https://shikhar-ctf-iitjammu.uni6ctf.online/" target="_blank" rel="noreferrer">SHIKHAR CTF</a><a href="#about">About UNI6CTF</a><a href="mailto:info@uni6ctf.online">Contact</a></div>
+        <div className="footer-links"><a href="#">UNI6CTF Website</a><a href="https://shikhar-ctf-iitjammu.uni6ctf.online/" target="_blank" rel="noreferrer">SHIKHAR CTF</a><a href="#about">About UNI6CTF</a><a href="mailto:info@uni6ctf.online">Contact</a><a href="/archive/samples">Specimen Room</a><a href="/field-notes">Field Notes</a></div>
         <div className="copyright">© 2026 UNI6CTF. All Rights Reserved.</div>
         <div className="mountain-silhouette" aria-hidden="true" />
       </footer>
