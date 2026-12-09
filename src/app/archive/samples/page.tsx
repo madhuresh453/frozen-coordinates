@@ -4,12 +4,7 @@ import { useState } from "react";
 import { Check, Copy, FlaskConical, RotateCcw } from "lucide-react";
 import { ArchiveSubpage } from "@/components/ArchiveSubpage";
 import { generateFlagHash } from "@/lib/hash";
-
-const specimens = [
-  { id: "SP-001", title: "THE SNOWLINE", flag: "UNI6CTF{DEMO_ONLY_snowline_001}", note: "Synthetic fixture · not a contest flag" },
-  { id: "SP-002", title: "THE OLD MAP", flag: "UNI6CTF{DEMO_ONLY_old_map_002}", note: "Synthetic fixture · not a contest flag" },
-  { id: "SP-003", title: "THE FROZEN RIVER", flag: "UNI6CTF{DEMO_ONLY_frozen_river_003}", note: "Synthetic fixture · not a contest flag" },
-];
+import { demoSpecimens } from "@/lib/demoSpecimens";
 
 export default function SampleRoom() {
   const [results, setResults] = useState<Record<string, string>>({});
@@ -49,11 +44,11 @@ export default function SampleRoom() {
         <p><strong>DEMO DATA ONLY</strong><br />Every specimen below is synthetic. Hashing happens in this browser; no input or result is sent to a remote service.</p>
       </div>
       <div className="specimen-list">
-        {specimens.map((specimen) => (
+        {demoSpecimens.map((specimen) => (
           <article className="specimen-card" key={specimen.id}>
             <div className="specimen-top"><span>{specimen.id} / SAMPLE</span><span className="demo-badge">NOT A REAL FLAG</span></div>
             <h2>{specimen.title}</h2>
-            <p className="specimen-note">{specimen.note}</p>
+            <p className="specimen-note">Synthetic fixture · not a contest flag</p>
             <code className="specimen-input">{specimen.flag}</code>
             <button className="button primary specimen-action" onClick={() => processSpecimen(specimen.id, specimen.flag)} disabled={busy !== null}>
               {busy === specimen.id ? "PROCESSING…" : results[specimen.id] ? "RECOMPUTE LOCALLY" : "HASH THIS DEMO"}

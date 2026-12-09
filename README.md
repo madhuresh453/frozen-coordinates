@@ -23,4 +23,4 @@ The flag transformer uses the browser Web Crypto API. It hashes the complete UTF
 
 Deploy with HTTPS because `crypto.subtle` is generally unavailable in insecure contexts.
 
-The `/archive/samples` route contains synthetic demo fixtures for local testing, and `/field-notes` documents the hashing and privacy behavior. Neither route sends flag values or sample data to external services.
+The `/archive/samples` route contains five clearly labeled synthetic demo fixtures defined in `src/lib/demoSpecimens.ts`, and `/field-notes` documents the hashing and privacy behavior. The transformer can mask/unmask input, copy the digest separately, download the generated result, and show a tab-only history of generated hashes. It does not retain original inputs or send flags to external services; the project intentionally has no backend.

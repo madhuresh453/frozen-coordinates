@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { Archive, ArrowRight, Check, Clipboard, Copy, Menu, Mountain, RotateCcw, ShieldCheck, X } from "lucide-react";
+import { Archive, ArrowRight, Check, Clipboard, Copy, Download, Eye, EyeOff, Fingerprint, Menu, Mountain, RotateCcw, ShieldCheck, X } from "lucide-react";
 import { generateFlagHash } from "@/lib/hash";
 import { validateFlag } from "@/lib/validation";
 
@@ -32,11 +32,13 @@ function resetTilt(event: ReactPointerEvent<HTMLElement>) {
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [input, setInput] = useState("");
+  const [showInput, setShowInput] = useState(false);
   const [output, setOutput] = useState("");
+  const [history, setHistory] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [processing, setProcessing] = useState(false);
   const [processText, setProcessText] = useState("");
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState("");
 
   useEffect(() => {
     const sections = document.querySelectorAll("[data-reveal]");
@@ -63,6 +65,7 @@ export default function Home() {
     try {
       const generated = await generateFlagHash(input);
       setOutput(generated);
+      setHistory((current) => [generated, ...current.filter((item) => item !== generated)].slice(0, 5));
       setProcessText("ARCHIVE RECORD PRESERVED.");
       await new Promise((resolve) => setTimeout(resolve, 180));
     } catch {
@@ -73,22 +76,37 @@ export default function Home() {
     }
   }
 
-  async function copyFlag() {
+  async function copyValue(value: string, successMessage: string) {
     try {
-      await navigator.clipboard.writeText(output);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      await navigator.clipboard.writeText(value);
+      setCopied(successMessage);
+      setTimeout(() => setCopied(""), 2200);
     } catch {
-      setCopied(false);
-      setError("Clipboard access was unavailable. Select the generated flag and copy it manually.");
+      setError("Clipboard access was unavailable. Select the output and copy it manually.");
     }
+  }
+
+  function downloadOutput() {
+    const file = new Blob([`${output}\n`], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(file);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "uni6ctf-transformed-flag.txt";
+    link.hidden = true;
+    document.body.append(link);
+    link.click();
+    setTimeout(() => {
+      link.remove();
+      URL.revokeObjectURL(url);
+    }, 1000);
   }
 
   function resetArchive() {
     setInput("");
     setOutput("");
+    setHistory([]);
     setError("");
-    setCopied(false);
+    setCopied("");
   }
 
   const navLinks = [
@@ -195,7 +213,10 @@ export default function Home() {
           <div className="terminal-body">
             <label htmlFor="flag-input">ORIGINAL EXPEDITION FLAG</label>
             <div className="input-wrap">
-              <input id="flag-input" value={input} onChange={(event) => { setInput(event.target.value); setError(""); }} placeholder="UNI6CTF{enter_your_flag_here}" autoComplete="off" />
+              <input id="flag-input" type={showInput ? "text" : "password"} value={input} onChange={(event) => { setInput(event.target.value); setError(""); }} placeholder="UNI6CTF{enter_your_flag_here}" autoComplete="off" />
+              <button className="visibility-input" onClick={() => setShowInput((visible) => !visible)} aria-label={showInput ? "Hide original flag" : "Show original flag"} aria-pressed={showInput}>
+                {showInput ? <EyeOff size={17} /> : <Eye size={17} />}
+              </button>
               {input && <button className="clear-input" onClick={() => setInput("")} aria-label="Clear flag"><X size={17} /></button>}
             </div>
             <div className="input-meta"><span>Enter your complete original flag using the UNI6CTF{} format.</span><span>{input.length} CHARACTERS</span></div>
@@ -209,11 +230,13 @@ export default function Home() {
                 <div className="output-heading"><span>GENERATED FLAG</span><span className="verified"><Check size={15} /> ARCHIVE RECORD VERIFIED</span></div>
                 <div className="output-value">{output}</div>
                 <div className="output-actions">
-                  <button className="button copy-button" onClick={copyFlag}><Copy size={16} /> COPY FLAG</button>
-                  <button className="text-button" onClick={() => { setOutput(""); setCopied(false); }}>TRANSFORM ANOTHER FLAG</button>
+                  <button className="button copy-button" onClick={() => copyValue(output, "FLAG COPIED SUCCESSFULLY")}><Copy size={16} /> COPY FLAG</button>
+                  <button className="text-button" onClick={() => copyValue(output.slice("UNI6CTF{".length, -1), "DIGEST COPIED")}><Fingerprint size={15} /> COPY DIGEST ONLY</button>
+                  <button className="text-button" onClick={downloadOutput}><Download size={15} /> DOWNLOAD .TXT</button>
+                  <button className="text-button" onClick={() => { setOutput(""); setCopied(""); }}>TRANSFORM ANOTHER FLAG</button>
                   <button className="text-button" onClick={resetArchive}><RotateCcw size={15} /> RESET ARCHIVE</button>
                 </div>
-                {copied && <div className="copy-success" role="status"><Check size={16} /> FLAG COPIED SUCCESSFULLY</div>}
+                {copied && <div className="copy-success" role="status"><Check size={16} /> {copied}</div>}
                 <div className="metadata-grid">
                   <div><span>ALGORITHM</span><strong>SHA-256</strong></div>
                   <div><span>DIGEST LENGTH</span><strong>256 BITS</strong></div>
@@ -221,6 +244,19 @@ export default function Home() {
                   <div><span>OUTPUT FORMAT</span><strong>UNI6CTF&#123;&#125;</strong></div>
                   <div><span>PROCESSING</span><strong>CLIENT-SIDE</strong></div>
                 </div>
+                {history.length > 0 && (
+                  <div className="history-panel">
+                    <div className="history-heading"><span>RECENT SESSION OUTPUTS</span><button className="text-button" onClick={() => setHistory([])}>CLEAR</button></div>
+                    <p>Generated hashes only; original inputs are not kept. This history clears when you reset or reload.</p>
+                    <div className="history-list">
+                      {history.map((item, index) => (
+                        <button className="history-item" key={item} onClick={() => { setOutput(item); setCopied(""); }} aria-label={`Show recent generated flag ${index + 1}`}>
+                          <span>{String(index + 1).padStart(2, "0")}</span><code>{item}</code>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
             )}
           </div>
