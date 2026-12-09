@@ -9,8 +9,8 @@ const jetbrains = JetBrains_Mono({ variable: "--font-mono", subsets: ["latin"] }
 const libre = Libre_Baskerville({ variable: "--font-baskerville", subsets: ["latin"], weight: ["400", "700"] });
 
 export const metadata: Metadata = {
-  title: "The Frozen Coordinates | UNI6CTF",
-  description: "Explore the forgotten expedition of Sonamarg through The Frozen Coordinates, a UNI6CTF cryptographic flag transformation archive.",
+  title: "The Frozen Coordinates | IIT Jammu × UNI6CTF",
+  description: "Explore the forgotten expedition of Sonamarg through The Frozen Coordinates, an IIT Jammu × UNI6CTF cryptographic flag transformation archive.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

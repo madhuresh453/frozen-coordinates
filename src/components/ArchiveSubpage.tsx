@@ -28,7 +28,7 @@ export function ArchiveSubpage({ kicker, title, description, children }: Archive
         {children}
       </section>
       <footer className="subpage-footer">
-        <Link href="/">UNI6CTF · THE FROZEN COORDINATES</Link>
+        <Link href="/">IIT JAMMU × UNI6CTF · THE FROZEN COORDINATES</Link>
         <Link href="/archive/samples">SPECIMEN ROOM</Link>
         <Link href="/field-notes">FIELD NOTES</Link>
       </footer>

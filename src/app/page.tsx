@@ -105,7 +105,7 @@ export default function Home() {
         <div className="snow" aria-hidden="true">{Array.from({ length: 18 }).map((_, i) => <i key={i} />)}</div>
         <div className="hero-fog" aria-hidden="true" />
         <div className="hero-content">
-          <p className="eyebrow">UNI6CTF // CLASSIFIED EXPEDITION ARCHIVE</p>
+          <p className="eyebrow">IIT JAMMU × UNI6CTF // CLASSIFIED EXPEDITION ARCHIVE</p>
           <h1>THE FROZEN<br />COORDINATES</h1>
           <h2>A Forgotten Story of Sonamarg</h2>
           <p className="hero-description">Beyond the frozen valleys of Sonamarg lies a forgotten archive. Recover the original expedition records and preserve their cryptographic identity.</p>
@@ -224,7 +224,7 @@ export default function Home() {
       </section>
 
       <footer>
-        <div className="footer-brand"><span className="brand-mark"><Mountain size={24} /></span><div><strong>UNI6CTF</strong><p>THE FROZEN COORDINATES</p></div></div>
+        <div className="footer-brand"><span className="brand-mark"><Mountain size={24} /></span><div><strong>UNI6CTF</strong><p>IIT JAMMU × THE FROZEN COORDINATES</p></div></div>
         <p className="footer-tagline">“A forgotten expedition. A preserved truth.”</p>
         <div className="footer-links"><a href="#">UNI6CTF Website</a><a href="https://shikhar-ctf-iitjammu.uni6ctf.online/" target="_blank" rel="noreferrer">SHIKHAR CTF</a><a href="#about">About UNI6CTF</a><a href="mailto:info@uni6ctf.online">Contact</a><a href="/archive/samples">Specimen Room</a><a href="/field-notes">Field Notes</a></div>
         <div className="copyright">© 2026 UNI6CTF. All Rights Reserved.</div>
